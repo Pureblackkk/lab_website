@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react';
-import EntryPage from '../components/entry-page/EntryPage';
-import MainPage from '../components/main-page/MainPage';
+import EntryPage from '@/components/entry-page/EntryPage';
+import MainPage from '@/components/main-page/MainPage';
 
 type PageState = 'entry' | 'transitioning' | 'main';
 

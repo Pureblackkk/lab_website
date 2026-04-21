@@ -1,5 +1,5 @@
 import React from 'react';
-import LabLogoSvg from '../../assets/lab-logo.svg';
+import LabLogoSvg from '@/assets/lab-logo.svg';
 
 interface LabLogoProps {
   variant?: 'full' | 'icon-only';

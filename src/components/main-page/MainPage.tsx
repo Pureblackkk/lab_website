@@ -1,6 +1,6 @@
 import React from 'react';
-import LabLogo from '../common/LabLogo';
-import Navigation from '../navigation/Navigation';
+import LabLogo from '@/components/common/LabLogo';
+import Navigation from '@/components/navigation/Navigation';
 
 const MainPage: React.FC = () => {
   return (
