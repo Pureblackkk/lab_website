@@ -9,11 +9,9 @@ const Home: React.FC = () => {
   const [clickPosition, setClickPosition] = useState<{ x: number; y: number } | null>(null);
   const circleRef = useRef<HTMLDivElement>(null);
 
-  const handleEnter = (event: React.MouseEvent) => {
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const y = event.clientY - rect.top;
-    setClickPosition({ x, y });
+  const handleEnter = () => {
+    // Default click position at center of screen for the reveal animation
+    setClickPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
     setPageState('transitioning');
   };
 

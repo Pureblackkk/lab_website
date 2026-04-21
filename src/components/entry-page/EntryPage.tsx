@@ -1,7 +1,7 @@
 import React from 'react';
-import QuestionIconSvg from '../../../assets/question-icon.svg';
-import ExclamationIconSvg from '../../../assets/exclamation-icon.svg';
-import LabLogoSvg from '../../../assets/lab-logo.svg';
+import QuestionIconSvg from '../../assets/question-icon.svg';
+import ExclamationIconSvg from '../../assets/exclamation-icon.svg';
+import LabLogoSvg from '../../assets/lab-logo.svg';
 
 interface EntryPageProps {
   onEnter: () => void;
