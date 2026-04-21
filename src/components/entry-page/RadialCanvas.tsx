@@ -1,10 +1,17 @@
 import React from 'react';
 
+export interface RadialLineEndStyle {
+  type: 'circle';
+  color: string;
+  radius: number;
+}
+
 export interface RadialLine {
   theta: number; // angle in degrees (0-360), 0 = right, 90 = bottom, 180 = left, 270 = top
   color: string;
-  length: number;
+  length?: number; // Optional - if not provided, auto-extend to screen edge
   width?: number;
+  endStyle?: RadialLineEndStyle;
 }
 
 export interface RadialItem {
@@ -100,7 +107,8 @@ const RadialCanvas: React.FC<RadialCanvasProps> = ({
       >
         {/* Render radial lines */}
         {lines.map((line, index) => {
-          const end = toLineEnd(line.theta, line.length);
+          const lineLength = line.length ?? getEdgeDistance(line.theta);
+          const end = toLineEnd(line.theta, lineLength);
           return (
             <line
               key={`line-${index}`}
@@ -111,6 +119,22 @@ const RadialCanvas: React.FC<RadialCanvasProps> = ({
               stroke={line.color}
               strokeWidth={line.width || 2}
               strokeLinecap="round"
+            />
+          );
+        })}
+
+        {/* Render radial line end styles */}
+        {lines.map((line, index) => {
+          if (!line.endStyle || line.endStyle.type !== 'circle') return null;
+          const lineLength = line.length ?? getEdgeDistance(line.theta);
+          const end = toLineEnd(line.theta, lineLength);
+          return (
+            <circle
+              key={`line-end-${index}`}
+              cx={end.x2}
+              cy={end.y2}
+              r={line.endStyle.radius}
+              fill={line.endStyle.color}
             />
           );
         })}
