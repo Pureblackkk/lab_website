@@ -11,7 +11,7 @@
 1. **Entry Page**: 页面加载时展示的入口页面
    - 左侧显示 "Novice" 文字标签
    - 右侧显示 "Knowledge" 和 "Visualization" 文字标签
-   - 中间两个圆形图标（一个带 "?"，一个带 "!"）
+   - 中间两个叠在一起的圆形图标（无符号，纯色圆形）
    - 中间有 SVG Logo 图片
    - 点击圆形图标后切换到 Main Page
 
@@ -31,11 +31,9 @@ src/
 ├── components/
 │   ├── EntryPage.tsx          # 入口页面组件
 │   ├── MainPage.tsx           # 主页面组件
-│   ├── Navigation.tsx         # 右上角导航栏
+│   ├── Navigation.tsx         # 导航栏（支持横置/竖置）
 │   ├── ResearchCard.tsx       # 研究项目卡片组件
-│   └── icons/                 # 图标组件
-│       ├── QuestionIcon.tsx   # 带 ? 的圆形图标
-│       └── ExclamationIcon.tsx # 带 ! 的圆形图标
+│   └── CircleIcon.tsx         # 叠在一起的圆形图标组件
 ├── data/
 │   └── research.jsonl         # 研究项目数据
 ├── pages/
@@ -62,9 +60,9 @@ src/
 - 左侧 "Novice" 标签 (x: 1420, y: 760)
 - 右侧 "Knowledge" / "Visualization" 标签
 - 中间 SVG Logo (x: 932, y: 573)
-- 两个圆形图标：
-  - QuestionIcon: 左侧圆形，深蓝色背景，白色 "?" 文字
-  - ExclamationIcon: 右侧圆形，浅蓝色背景，白色 "!" 文字
+- 两个叠在一起的圆形图标（CircleIcon 组件）：
+  - 两个纯色圆形，无符号
+  - 使用不同的蓝色调区分层次
 
 **Props:**
 - `onEnter: () => void` - 点击图标时的回调
@@ -85,10 +83,25 @@ src/
 - VIDEO
 - TEAM
 
+**Layout Variants:**
+- `horizontal`: 横置排列（当前 Main Page 使用，位于右上角）
+- `vertical`: 竖置排列（后续切换到左侧）
+
+**Props:**
+```typescript
+interface NavigationProps {
+  variant: 'horizontal' | 'vertical';
+  position?: 'top-right' | 'left-side';
+}
+```
+
 **Style:**
 - Inter 字体，Semi Bold，14px
 - 字母间距 16%
-- 水平排列，40px 间距
+- horizontal: 水平排列，40px 间距
+- vertical: 垂直排列，32px 间距
+
+**预留实现：** 通过 `variant` prop 切换布局，后续可通过 React Context 或 URL 参数统一控制全局导航样式
 
 ### 5. ResearchCard.tsx
 
