@@ -29,11 +29,15 @@
 ```
 src/
 ├── components/
-│   ├── EntryPage.tsx          # 入口页面组件
-│   ├── MainPage.tsx           # 主页面组件
-│   ├── Navigation.tsx         # 导航栏（支持横置/竖置）
-│   ├── ResearchCard.tsx       # 研究项目卡片组件
-│   └── CircleIcon.tsx         # 叠在一起的圆形图标组件
+│   ├── common/                # 公共组件
+│   │   └── ResearchCard.tsx   # 研究项目卡片（跨页面使用）
+│   ├── entry-page/            # Entry Page 相关组件
+│   │   ├── EntryPage.tsx      # 入口页面容器
+│   │   ├── QuestionIcon.tsx   # 带 ? 的圆形图标（左侧，点击进入）
+│   │   └── ExclamationIcon.tsx # 带 ! 的圆形图标（右侧，点击进入）
+│   └── main-page/             # Main Page 相关组件
+│       ├── MainPage.tsx       # 主页面容器
+│       └── Navigation.tsx     # 导航栏（支持横置/竖置）
 ├── data/
 │   └── research.jsonl         # 研究项目数据
 ├── pages/
@@ -55,14 +59,12 @@ src/
 
 ### 2. EntryPage.tsx
 
-**Layout (基于 Figma):**
+**Layout (基于 Entry Page 图片):**
 - 全屏 1920x1080 设计尺寸，响应式适配
-- 左侧 "Novice" 标签 (x: 1420, y: 760)
-- 右侧 "Knowledge" / "Visualization" 标签
-- 中间 SVG Logo (x: 932, y: 573)
-- 两个叠在一起的圆形图标（CircleIcon 组件）：
-  - 两个纯色圆形，无符号
-  - 使用不同的蓝色调区分层次
+- 左侧：蓝色圆形内含 "?" + 下方 "Novice" 标签（可点击）
+- 右侧：蓝色圆形内含 "!" + 下方 "Knowledge"/"Visualization" 标签（可点击）
+- 中间：两个重叠的圆形 Logo（不参与点击）
+- 点击左侧或右侧圆形图标，触发圆形扩散效果进入主页面
 
 **Props:**
 - `onEnter: () => void` - 点击图标时的回调
@@ -153,14 +155,17 @@ interface NavigationProps {
 
 ## Implementation Order
 
-1. 创建 Home.tsx 容器组件（状态管理）
-2. 创建 EntryPage.tsx（入口页面）
-3. 创建 Navigation.tsx（导航栏）
-4. 创建 MainPage.tsx（主页面框架）
-5. 创建 ResearchCard.tsx（研究卡片）
-6. 创建 research.jsonl 数据文件
-7. 实现圆形扩散动画
-8. 集成测试
+1. 创建 folder structure（common, entry-page, main-page）
+2. 创建 Home.tsx 容器组件（状态管理）
+3. 创建 entry-page/QuestionIcon.tsx（左侧?图标）
+4. 创建 entry-page/ExclamationIcon.tsx（右侧!图标）
+5. 创建 entry-page/EntryPage.tsx（入口页面）
+6. 创建 main-page/Navigation.tsx（导航栏）
+7. 创建 main-page/MainPage.tsx（主页面框架）
+8. 创建 common/ResearchCard.tsx（研究卡片）
+9. 创建 research.jsonl 数据文件
+10. 实现圆形扩散动画
+11. 集成测试
 
 ## Dependencies
 
