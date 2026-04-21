@@ -9,10 +9,10 @@
 ## User Requirements
 
 1. **Entry Page**: 页面加载时展示的入口页面
-   - 左侧显示 "Novice" 文字标签
-   - 右侧显示 "Knowledge" 和 "Visualization" 文字标签
-   - 中间两个叠在一起的圆形图标（无符号，纯色圆形）
-   - 中间有 SVG Logo 图片
+   - 左侧：蓝色圆形图标（含 "?"）+ "Novice" 标签
+   - 右侧：蓝色圆形图标（含 "!"）+ "Knowledge"/"Visualization" 标签
+   - 中间：两个重叠的圆形 Logo（不参与点击）
+   - 图标使用 SVG 资源：`assets/question-icon.svg`、`assets/exclamation-icon.svg`
    - 点击圆形图标后切换到 Main Page
 
 2. **Main Page**: 主页面
@@ -27,27 +27,41 @@
 ## Architecture
 
 ```
-src/
-├── components/
-│   ├── common/                # 公共组件
-│   │   └── ResearchCard.tsx   # 研究项目卡片（跨页面使用）
-│   ├── entry-page/            # Entry Page 相关组件
-│   │   ├── EntryPage.tsx      # 入口页面容器
-│   │   ├── QuestionIcon.tsx   # 带 ? 的圆形图标（左侧，点击进入）
-│   │   └── ExclamationIcon.tsx # 带 ! 的圆形图标（右侧，点击进入）
-│   └── main-page/             # Main Page 相关组件
-│       ├── MainPage.tsx       # 主页面容器
-│       └── Navigation.tsx     # 导航栏（支持横置/竖置）
-├── data/
-│   └── research.jsonl         # 研究项目数据
-├── pages/
-│   └── Home.tsx               # 主页容器，处理 Entry/Main 切换
-└── App.tsx                    # 应用入口
+lab_webpage/
+├── src/
+│   ├── assets/                # 静态资源（SVG/PNG icons）
+│   │   ├── lab-logo.svg       # Lab 图标（main-page 左上角）
+│   │   ├── question-icon.svg  # Entry page 左侧 ? 图标
+│   │   └── exclamation-icon.svg # Entry page 右侧 ! 图标
+│   ├── components/
+│   │   ├── common/            # 公共组件
+│   │   │   └── LabLogo.tsx    # Lab 图标组件（多次使用）
+│   │   ├── entry-page/       # Entry Page
+│   │   │   └── EntryPage.tsx  # 入口页面
+│   │   ├── main-page/        # Main Page
+│   │   │   └── MainPage.tsx   # 主页面
+│   │   └── navigation/       # 导航栏
+│   │       └── Navigation.tsx # 导航栏（支持横置/竖置）
+│   ├── data/
+│   │   └── research.jsonl    # 研究项目数据
+│   ├── pages/
+│   │   └── Home.tsx          # 主页容器，处理 Entry/Main 切换
+│   └── App.tsx               # 应用入口
+└── public/                   # 静态文件
 ```
 
 ## Components Design
 
-### 1. Home.tsx (页面容器)
+### 1. LabLogo.tsx (公共组件)
+
+**Purpose:** Lab 图标组件，用于 MainPage 左上角，后续多次使用
+
+**Props:**
+- `variant?: 'full' | 'icon-only'` - 完整版本或仅图标版本
+
+**Source:** `assets/lab-logo.svg`
+
+### 2. Home.tsx (页面容器)
 
 **State:**
 - `showMainPage: boolean` - 控制显示 Entry 还是 Main Page
@@ -57,7 +71,7 @@ src/
 - 处理圆形扩散动画的触发和完成回调
 - 当动画完成后显示 MainPage
 
-### 2. EntryPage.tsx
+### 3. EntryPage.tsx
 
 **Layout (基于 Entry Page 图片):**
 - 全屏 1920x1080 设计尺寸，响应式适配
@@ -69,14 +83,19 @@ src/
 **Props:**
 - `onEnter: () => void` - 点击图标时的回调
 
-### 3. MainPage.tsx
+**Assets:**
+- `assets/question-icon.svg` - 左侧 ? 图标
+- `assets/exclamation-icon.svg` - 右侧 ! 图标
+
+### 4. MainPage.tsx
 
 **Layout:**
-- 顶部导航栏 (x: 1190, y: 72)
+- 左上角 LabLogo (x: 40, y: 40)
+- 右上角 Navigation (x: 1190, y: 72)
 - 研究项目展示区域
 - 各模块内容区域
 
-### 4. Navigation.tsx
+### 5. Navigation.tsx
 
 **Items:**
 - ABOUT
@@ -105,17 +124,6 @@ interface NavigationProps {
 
 **预留实现：** 通过 `variant` prop 切换布局，后续可通过 React Context 或 URL 参数统一控制全局导航样式
 
-### 5. ResearchCard.tsx
-
-**Props:**
-- `title: string`
-- `subtitle: string`
-- `imageUrl: string`
-
-**Layout:**
-- 图片 + 文字叠加显示
-- 文字在图片底部居中
-
 ## Animation Design
 
 ### 圆形扩散效果 (Circle Reveal)
@@ -131,18 +139,6 @@ interface NavigationProps {
 - React state 控制动画触发
 - `onAnimationEnd` 回调通知容器切换页面
 
-## Data Format (research.jsonl)
-
-```jsonl
-{"title": "Hong Kong Martial Art Knowledge Visualization", "subtitle": "Work in Progress", "image": "/images/research1.png"}
-{"title": "GuidingQ for Active Reading", "subtitle": "ACL 2024", "image": "/images/research2.png"}
-{"title": "Concept-based Knowledge Visualization", "subtitle": "CHI 2021 & CHI 2023", "image": "/images/research3.png"}
-{"title": "IRead: AI-Enhanced Textbook", "subtitle": "Journal of AIED 2025", "image": "/images/research4.png"}
-{"title": "Learn Industry 4.0 with Lego", "subtitle": "CHI 2025", "image": "/images/research5.png"}
-{"title": "SliceTeller", "subtitle": "TVCG & IEEE VIS 2022 Honorable Mentioned", "image": "/images/research6.png"}
-{"title": "Magical Touch", "subtitle": "CHI 2026 Interactivity", "image": "/images/research7.png"}
-```
-
 ## Styling
 
 - 使用 TailwindCSS 工具类
@@ -155,17 +151,17 @@ interface NavigationProps {
 
 ## Implementation Order
 
-1. 创建 folder structure（common, entry-page, main-page）
-2. 创建 Home.tsx 容器组件（状态管理）
-3. 创建 entry-page/QuestionIcon.tsx（左侧?图标）
-4. 创建 entry-page/ExclamationIcon.tsx（右侧!图标）
-5. 创建 entry-page/EntryPage.tsx（入口页面）
-6. 创建 main-page/Navigation.tsx（导航栏）
+1. 创建 folder structure（assets, common, entry-page, main-page, navigation）
+2. 创建 assets/ 文件，导入 SVG 图标资源
+3. 创建 Home.tsx 容器组件（状态管理）
+4. 创建 common/LabLogo.tsx（Lab 图标组件）
+5. 创建 entry-page/EntryPage.tsx（入口页面，引用 SVG 图标）
+6. 创建 navigation/Navigation.tsx（导航栏，支持横置/竖置）
 7. 创建 main-page/MainPage.tsx（主页面框架）
-8. 创建 common/ResearchCard.tsx（研究卡片）
-9. 创建 research.jsonl 数据文件
-10. 实现圆形扩散动画
-11. 集成测试
+8. 实现圆形扩散动画
+9. 集成测试
+
+**Note:** ResearchCard 和 research.jsonl 暂不实现，后续模块需要时再添加
 
 ## Dependencies
 
