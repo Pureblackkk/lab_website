@@ -2,6 +2,8 @@ import React from 'react';
 import SectionLayout from '@/components/section/common/SectionLayout';
 import ResearchAwardsSection from './research-awards';
 import NewsEventsSection from './news-events';
+import TeamSection from './team';
+import VideoSectionPage from './video/VideoSectionPage';
 
 interface SectionIndexProps {
   currentSection: string;
@@ -23,17 +25,9 @@ const SectionIndex: React.FC<SectionIndexProps> = ({ currentSection, onNavigate,
     case 'RESEARCH AND AWARDS':
       return <ResearchAwardsSection currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain} />;
     case 'VIDEO':
-      return (
-        <SectionLayout title="Video" currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain}>
-          <p>Video section content</p>
-        </SectionLayout>
-      );
+      return <VideoSectionPage currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain} />;
     case 'TEAM':
-      return (
-        <SectionLayout title="Team" currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain}>
-          <p>Team section content</p>
-        </SectionLayout>
-      );
+      return <TeamSection currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain} />;
     default:
       return (
         <SectionLayout title={currentSection} currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain}>

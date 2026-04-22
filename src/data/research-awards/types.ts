@@ -8,6 +8,7 @@ export interface ResearchItem {
   detailsLink: string;
   pdfLink: string;
   image: string;
+  videoUrl?: string;
   tags: string[];
   labels: string[];
 }
