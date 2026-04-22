@@ -1,16 +1,19 @@
 import React, { useState, useRef } from 'react';
 import EntryPage from '@/components/entry-page/EntryPage';
 import MainPage from '@/components/main-page/MainPage';
+import SectionIndex from '@/components/section';
 
 type PageState = 'entry' | 'transitioning' | 'main';
+type ViewState = 'main' | 'section';
 
 const Home: React.FC = () => {
   const [pageState, setPageState] = useState<PageState>('entry');
+  const [viewState, setViewState] = useState<ViewState>('main');
+  const [currentSection, setCurrentSection] = useState<string>('');
   const [clickPosition, setClickPosition] = useState<{ x: number; y: number } | null>(null);
   const circleRef = useRef<HTMLDivElement>(null);
 
   const handleEnter = () => {
-    // Default click position at center of screen for the reveal animation
     setClickPosition({ x: window.innerWidth / 2, y: window.innerHeight / 2 });
     setPageState('transitioning');
   };
@@ -19,6 +22,16 @@ const Home: React.FC = () => {
     if (pageState === 'transitioning') {
       setPageState('main');
     }
+  };
+
+  const handleNavigate = (section: string) => {
+    setCurrentSection(section);
+    setViewState('section');
+  };
+
+  const handleBackToMain = () => {
+    setViewState('main');
+    setCurrentSection('');
   };
 
   return (
@@ -44,14 +57,27 @@ const Home: React.FC = () => {
         />
       )}
 
-      {/* Main Page */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-300 ${
-          pageState === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
-        }`}
-      >
-        <MainPage />
-      </div>
+      {/* Main Page View */}
+      {pageState === 'main' && (
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ${
+            viewState === 'main' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <MainPage onNavigate={handleNavigate} onBackToMain={handleBackToMain} />
+        </div>
+      )}
+
+      {/* Section View */}
+      {pageState === 'main' && (
+        <div
+          className={`absolute inset-0 transition-opacity duration-300 ${
+            viewState === 'section' ? 'opacity-100' : 'opacity-0 pointer-events-none'
+          }`}
+        >
+          <SectionIndex currentSection={currentSection} onNavigate={handleNavigate} />
+        </div>
+      )}
     </div>
   );
 };

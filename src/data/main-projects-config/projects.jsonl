@@ -1,0 +1,8 @@
+{"name":"sliceteller","icon":"sliceteller.svg","text":"SliceTeller\n(TVCG & IEEE VIS 2022)\nHonorable Mentioned","theta":45,"rOffset":0.12,"textPosition":"right","iconSize":100,"textColor":"#808080"}
+{"name":"iread","icon":"iread.svg","text":"IRead: AI-Enhanced Textbook\n(Journal of AIED 2025)","theta":100,"rOffset":0.1,"textPosition":"right","iconSize":100,"textColor":"#808080"}
+{"name":"magical-touch","icon":"magical-touch.svg","text":"Magical Touch\n(CHI 2026 Interactivity)","theta":120,"rOffset":0.1,"textPosition":"right","iconSize":100,"textColor":"#808080"}
+{"name":"lego","icon":"lego.svg","text":"Learn Industry 4.0 with Lego\n(CHI 2025)","theta":160,"rOffset":0.15,"textPosition":"bottom","iconSize":100,"textColor":"#808080"}
+{"name":"guidingq","icon":"guidingq.svg","text":"GuidingQ for Active Reading\n(ACL 2024)","theta":225,"rOffset":0.11,"textPosition":"left","iconSize":100,"textColor":"#808080"}
+{"name":"martial-art","icon":"martial-art.svg","text":"Hong Kong Martial Art\nKnowledgeVisualization\n(Work in Progress)","theta":280,"rOffset":0.18,"textPosition":"left","iconSize":100,"textColor":"#808080"}
+{"name":"concept-knowledge-1","icon":"concept-knowledge-1.svg","text":"Concept-based Knowledge Visualization\n(CHI 2021 & CHI 2023)","theta":300,"rOffset":0.12,"textPosition":"top-left","iconSize":100,"textColor":"#808080"}
+{"name":"concept-knowledge-2","icon":"concept-knowledge-2.svg","text":"Concept-based Knowledge Visualization\n(CHI 2021 & CHI 2023)","theta":340,"rOffset":0.25,"textPosition":"top","iconSize":100,"textColor":"#808080"}

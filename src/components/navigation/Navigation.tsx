@@ -3,9 +3,14 @@ import React from 'react';
 export interface NavigationProps {
   variant: 'horizontal' | 'vertical';
   position?: 'top-right' | 'left-side';
+  onNavClick?: (item: string) => void;
 }
 
-const Navigation: React.FC<NavigationProps> = ({ variant = 'horizontal', position = 'top-right' }) => {
+const Navigation: React.FC<NavigationProps> = ({
+  variant = 'horizontal',
+  position = 'top-right',
+  onNavClick,
+}) => {
   const items = ['ABOUT', 'NEW & EVENTS', 'RESEARCH AND AWARDS', 'VIDEO', 'TEAM'];
 
   const baseClasses = 'font-semibold tracking-widest text-sm text-black';
@@ -17,10 +22,20 @@ const Navigation: React.FC<NavigationProps> = ({ variant = 'horizontal', positio
 
   const containerClasses = `${baseClasses} ${variant === 'horizontal' ? horizontalClasses : verticalClasses} ${positionClasses}`;
 
+  const handleClick = (item: string) => {
+    if (onNavClick) {
+      onNavClick(item);
+    }
+  };
+
   return (
     <nav className={containerClasses}>
       {items.map((item) => (
-        <span key={item} className="cursor-pointer hover:opacity-70 transition-opacity">
+        <span
+          key={item}
+          onClick={() => handleClick(item)}
+          className="cursor-pointer hover:opacity-70 transition-opacity"
+        >
           {item}
         </span>
       ))}
