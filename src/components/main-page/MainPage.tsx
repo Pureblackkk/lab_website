@@ -1,27 +1,60 @@
-import React from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import LabLogo from '@/components/common/LabLogo';
 import Navigation from '@/components/navigation/Navigation';
-import RadialCanvas, { RadialLine } from '@/components/entry-page/RadialCanvas';
+import RadialCanvas, { RadialLine, RadialItem } from '@/components/common/RadialCanvas';
+import CenterIcon from '@/assets/center-icon.svg';
 
-interface MainPageProps {
-  onGoToEntry?: () => void;
-}
+const MainPage: React.FC = () => {
+  const lowerRef = useRef<HTMLDivElement>(null);
+  const [lowerDimensions, setLowerDimensions] = useState({ width: 1920, height: 960 });
 
-const MainPage: React.FC<MainPageProps> = ({ onGoToEntry }) => {
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (lowerRef.current) {
+        const rect = lowerRef.current.getBoundingClientRect();
+        console.log('Lower container dimensions:', rect.width, rect.height);
+        setLowerDimensions({ width: rect.width, height: rect.height });
+      }
+    };
+
+    updateDimensions();
+    window.addEventListener('resize', updateDimensions);
+    return () => window.removeEventListener('resize', updateDimensions);
+  }, []);
+
   // Radial lines with endStyle (circle at endpoint)
   const lines: RadialLine[] = [
-    { theta: 0, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 30, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 60, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 90, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 120, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 150, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 180, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 210, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 240, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 270, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 300, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
-    { theta: 330, color: '#E0E8FA', width: 18, endStyle: { type: 'circle', color: '#5F6F89', radius: 8 } },
+    // Decoration lines
+    { theta: 10, color: '#E0E8FA', width: 18, opacity: 0.2 },
+    { theta: 190, color: '#E0E8FA', width: 18, opacity: 0.2 },
+    { theta: 70, color: '#E0E8FA', width: 18, opacity: 0.2 },
+    { theta: 250, color: '#E0E8FA', width: 18, opacity: 0.2 },
+    { theta: 135, color: '#F0F0F0', width: 18, opacity: 0.2 },
+    { theta: 315, color: '#F0F0F0', width: 18, opacity: 0.2 },
+
+    // Project lines
+    { theta: 45, color: '#F8F8F8', width: 9, length: 0.7, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 225, color: '#F8F8F8', width: 9, length: 0.6, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 100, color: '#F8F8F8', width: 9, length: 0.4, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 280, color: '#F8F8F8', width: 9, length: 0.4, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 120, color: '#F8F8F8', width: 8, length: 0.5, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 300, color: '#F8F8F8', width: 8, length: 0.3, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 170, color: '#F8F8F8', width: 5, length: 0.5, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+    { theta: 350, color: '#F8F8F8', width: 5, length: 0.3, endStyle: { type: 'circle', color: '#D9D9D9', radius: 8 } },
+  ];
+
+  // Rendering items
+  const items: RadialItem[] = [
+    // Center: center icon (clickable, enters main page)
+    {
+      theta: 0,
+      r: 0,
+      content: (
+        <div className="cursor-pointer">
+          <img src={CenterIcon} alt="Lab Logo" className="w-[87px] h-[63px]" />
+        </div>
+      ),
+    },
   ];
 
   return (
@@ -29,7 +62,7 @@ const MainPage: React.FC<MainPageProps> = ({ onGoToEntry }) => {
       {/* Upper half - Header area */}
       <div className="h-[120px] flex items-center justify-between px-[40px]">
         {/* Left: Lab Logo - clickable to go to entry page */}
-        <div onClick={onGoToEntry}>
+        <div>
           <LabLogo variant="full" />
         </div>
 
@@ -43,13 +76,13 @@ const MainPage: React.FC<MainPageProps> = ({ onGoToEntry }) => {
       </div>
 
       {/* Lower half - RadialCanvas content area */}
-      <div className="flex-1 relative">
+      <div ref={lowerRef} className="flex-1 relative">
         <RadialCanvas
           lines={lines}
-          items={[]}
+          items={items}
           texts={[]}
-          centerX={960}
-          centerY={540}
+          containerWidth={lowerDimensions.width}
+          containerHeight={lowerDimensions.height}
         />
       </div>
     </div>

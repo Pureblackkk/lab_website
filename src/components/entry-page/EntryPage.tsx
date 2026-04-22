@@ -1,6 +1,6 @@
-import React from 'react';
-import RadialCanvas, { RadialLine, RadialItem, RadialText } from '@/components/entry-page/RadialCanvas';
-import LabLogoSvg from '@/assets/lab-logo.svg';
+import React, { useRef, useState, useEffect } from 'react';
+import RadialCanvas, { RadialLine, RadialItem, RadialText } from '@/components/common/RadialCanvas';
+import CenterIcon from '@/assets/center-icon.svg';
 import KnowledgeIconSvg from '@/assets/knowledge-icon.svg';
 import NoviceIconSvg from '@/assets/novice-icon.svg';
 import VisualizationIconSvg from '@/assets/visualization-icon.svg';
@@ -10,9 +10,22 @@ interface EntryPageProps {
 }
 
 const EntryPage: React.FC<EntryPageProps> = ({ onEnter }) => {
-  // Calculate center of viewport in the 1920x1080 coordinate system
-  const centerX = 960;
-  const centerY = 540;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [dimensions, setDimensions] = useState({ width: 1920, height: 1080 });
+
+  useEffect(() => {
+    const updateDimensions = () => {
+      if (containerRef.current) {
+        const rect = containerRef.current.getBoundingClientRect();
+        console.log('Container dimensions:', rect.width, rect.height);
+        setDimensions({ width: rect.width, height: rect.height });
+      }
+    };
+
+    updateDimensions();
+    window.addEventListener('resize', updateDimensions);
+    return () => window.removeEventListener('resize', updateDimensions);
+  }, []);
 
   // Radial lines - 6 lines in pairs 180 degrees apart at angles 10, 45, 110
   const lines: RadialLine[] = [
@@ -36,7 +49,7 @@ const EntryPage: React.FC<EntryPageProps> = ({ onEnter }) => {
     // Knowledge icon + Knowledge (not clickable)
     {
       theta: 45,
-      r: 0.3,
+      r: 0.5,
       content: (
         <div className="relative">
           <img src={KnowledgeIconSvg} alt="Knowledge" className="float-left" />
@@ -58,7 +71,7 @@ const EntryPage: React.FC<EntryPageProps> = ({ onEnter }) => {
     // Visualization icon + Visualization (not clickable)
     {
       theta: 280,
-      r: 0.6,
+      r: 0.5,
       content: (
         <div className="relative">
           <img src={VisualizationIconSvg} alt="Visualization" className="float-left" />
@@ -72,7 +85,7 @@ const EntryPage: React.FC<EntryPageProps> = ({ onEnter }) => {
       r: 0,
       content: (
         <div className="cursor-pointer" onClick={onEnter}>
-          <img src={LabLogoSvg} alt="Lab Logo" className="w-[87px] h-[63px]" />
+          <img src={CenterIcon} alt="Lab Logo" className="w-[87px] h-[63px]" />
         </div>
       ),
     },
@@ -80,22 +93,22 @@ const EntryPage: React.FC<EntryPageProps> = ({ onEnter }) => {
 
   // Radial texts - text that follows the ray direction, ordered by angle
   const texts: RadialText[] = [
-    { theta: 70, r: 0.2, fontSize: 15, text: 'VIDEO', color: '#000000' },
-    { theta: 135, r: 0.11, fontSize: 15, text: 'TEAM', color: '#000000' },
-    { theta: 170, r: 0.6, fontSize: 15, text: 'BLOG', color: '#000000' },
-    { theta: 250, r: 0.3, fontSize: 15, text: 'RESEARCH AND AWARDS', color: '#000000' },
-    { theta: 315, r: 0.2, fontSize: 15, text: 'ABOUT', color: '#000000' },
-    { theta: 350, r: 0.35, fontSize: 15, text: 'NEW & EVENTS', color: '#000000' },
+    { theta: 70, r: 0.2, fontSize: 14, text: 'VIDEO', color: '#000000' },
+    { theta: 135, r: 0.2, fontSize: 14, text: 'TEAM', color: '#000000' },
+    { theta: 170, r: 0.6, fontSize: 14, text: 'BLOG', color: '#000000' },
+    { theta: 250, r: 0.3, fontSize: 14, text: 'RESEARCH AND AWARDS', color: '#000000' },
+    { theta: 315, r: 0.4, fontSize: 14, text: 'ABOUT', color: '#000000' },
+    { theta: 350, r: 0.35, fontSize: 14, text: 'NEW & EVENTS', color: '#000000' },
   ];
 
   return (
-    <div className="fixed inset-0 bg-white flex items-center justify-center overflow-hidden">
+    <div ref={containerRef} className="fixed inset-0 bg-white flex items-center justify-center overflow-hidden">
       <RadialCanvas
         lines={lines}
         items={items}
         texts={texts}
-        centerX={centerX}
-        centerY={centerY}
+        containerWidth={dimensions.width}
+        containerHeight={dimensions.height}
       />
     </div>
   );
