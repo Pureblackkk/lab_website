@@ -1,0 +1,6 @@
+<svg width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="150" height="150" fill="#FAE8E0"/>
+  <circle cx="75" cy="60" r="30" fill="#8F6F5F"/>
+  <ellipse cx="75" cy="130" rx="40" ry="25" fill="#8F6F5F"/>
+  <text x="75" y="155" text-anchor="middle" font-size="12" fill="#8F6F5F">Dr. Michael Wang</text>
+</svg>

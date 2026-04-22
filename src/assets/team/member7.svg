@@ -1,0 +1,6 @@
+<svg width="150" height="150" xmlns="http://www.w3.org/2000/svg">
+  <rect width="150" height="150" fill="#FAF5E8"/>
+  <circle cx="75" cy="60" r="30" fill="#89895F"/>
+  <ellipse cx="75" cy="130" rx="40" ry="25" fill="#89895F"/>
+  <text x="75" y="155" text-anchor="middle" font-size="12" fill="#89895F">James Wu</text>
+</svg>
