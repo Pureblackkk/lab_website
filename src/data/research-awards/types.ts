@@ -1,6 +1,7 @@
 export interface ResearchItem {
   id: string;
-  time: string;
+  year: string;
+  timeDate: string;
   title: string;
   author: string;
   abstract: string;
@@ -8,9 +9,15 @@ export interface ResearchItem {
   pdfLink: string;
   image: string;
   tags: string[];
+  labels: string[];
 }
 
 export interface TagCount {
   tag: string;
   count: number;
+}
+
+export interface GroupedItems {
+  year: string;
+  items: ResearchItem[];
 }
