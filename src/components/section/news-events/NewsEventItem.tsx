@@ -7,16 +7,18 @@ interface NewsEventItemProps {
 
 const NewsEventItem: React.FC<NewsEventItemProps> = ({ item }) => {
   return (
-    <div className="flex mb-8">
+    <div className="flex items-start mb-8">
       {/* Left: Image */}
       <div className="w-[320px] h-[150px] bg-gray-200 rounded-lg flex-shrink-0 flex items-center justify-center overflow-hidden">
         <span className="text-gray-400 text-sm">No Image</span>
       </div>
 
-      {/* Timeline vertical line (separator) */}
-      <div className="w-[2px] bg-gray-200 mx-6 relative">
+      {/* Gap containing vertical timeline line */}
+      <div className="w-[60px] h-[150px] relative flex items-center justify-center mb-[-32px]">
+        {/* Vertical line (extends beyond gap div to connect with other items) */}
+        <div className="absolute left-1/2 top-0 bottom-0 w-[2px] bg-gray-200 transform -translate-x-1/2 mb-[-32px]" />
         {/* Timeline dot */}
-        <div className="absolute left-1/2 top-[75px] transform -translate-x-1/2 w-3 h-3 bg-black rounded-full" />
+        <div className="w-[10px] h-[10px] bg-black rounded-full relative z-10 top-[-75px]" />
       </div>
 
       {/* Right: Year, Date, Title, Content */}

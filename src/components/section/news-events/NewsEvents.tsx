@@ -23,7 +23,7 @@ const NewsEvents: React.FC<NewsEventsProps> = ({ items }) => {
   }
 
   return (
-    <div>
+    <div className="relative">
       {/* Items */}
       {sortedItems.map((item) => (
         <NewsEventItem key={item.id} item={item} />
