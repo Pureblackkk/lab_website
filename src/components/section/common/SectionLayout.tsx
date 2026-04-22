@@ -29,7 +29,7 @@ const SectionLayout: React.FC<SectionLayoutProps> = ({
       {/* Left side */}
       <div className="absolute left-0 top-0 bottom-0 w-[300px] flex flex-col bg-white z-10">
         {/* Top: Lab Logo */}
-        <div className="h-[120px] flex items-center justify-center px-[40px]">
+        <div className="h-[120px] flex items-center px-[40px]">
           <LabLogo variant="full" onClick={onBackToMain} />
         </div>
 
@@ -56,8 +56,9 @@ const SectionLayout: React.FC<SectionLayoutProps> = ({
       {/* Right side */}
       <div className="absolute left-[300px] top-0 bottom-0 right-0 flex flex-col overflow-hidden">
         {/* Top: Section Title */}
-        <div className="h-[120px] flex items-center px-[60px] border-b border-gray-100">
-          <h1 className="text-3xl font-bold tracking-wider text-black">{title}</h1>
+        <div className="h-[120px] flex items-center px-[60px] border-gray-200 relative">
+          <h1 className="text-3xl font-bold tracking-wider text-black relative z-10">{title}</h1>
+          <span className="absolute left-[60px] right-[60px] h-[18px] bg-gray-400 top-1/2 -translate-y-1/2 opacity-[0.3] mr-[-100px]" />
         </div>
 
         {/* Bottom: Section Content */}
