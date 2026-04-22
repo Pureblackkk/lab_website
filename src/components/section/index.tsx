@@ -4,6 +4,7 @@ import ResearchAwardsSection from './research-awards';
 import NewsEventsSection from './news-events';
 import TeamSection from './team';
 import VideoSectionPage from './video/VideoSectionPage';
+import AboutSectionPage from './about/AboutSectionPage';
 
 interface SectionIndexProps {
   currentSection: string;
@@ -15,11 +16,7 @@ const SectionIndex: React.FC<SectionIndexProps> = ({ currentSection, onNavigate,
   // Dynamic import based on current section
   switch (currentSection.toUpperCase()) {
     case 'ABOUT':
-      return (
-        <SectionLayout title="About" currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain}>
-          <p>About section content</p>
-        </SectionLayout>
-      );
+      return <AboutSectionPage currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain} />;
     case 'NEW & EVENTS':
       return <NewsEventsSection currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain} />;
     case 'RESEARCH AND AWARDS':
@@ -36,17 +33,5 @@ const SectionIndex: React.FC<SectionIndexProps> = ({ currentSection, onNavigate,
       );
   }
 };
-
-// const ResearchAwardsSection: React.FC<{ currentSection: string; onNavigate: (section: string) => void; onBackToMain?: () => void }> = ({
-//   currentSection,
-//   onNavigate,
-//   onBackToMain,
-// }) => {
-//   return (
-//     <SectionLayout title="Research And Awards" currentSection={currentSection} onNavigate={onNavigate} onBackToMain={onBackToMain}>
-//       <p>Research Awards content - coming soon</p>
-//     </SectionLayout>
-//   );
-// };
 
 export default SectionIndex;

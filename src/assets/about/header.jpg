@@ -1,0 +1,5 @@
+<svg width="1200" height="400" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="400" fill="#E8F4F8"/>
+  <text x="600" y="200" text-anchor="middle" font-size="24" fill="#5F899F">Interactive Learning Lab</text>
+  <text x="600" y="230" text-anchor="middle" font-size="16" fill="#7FAABF">Research & Innovation</text>
+</svg>
