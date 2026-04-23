@@ -10,7 +10,7 @@ const TeamMemberCard: React.FC<TeamMemberCardProps> = ({ member }) => {
   const imageUrl = getImageUrl(member.image);
 
   return (
-    <div className="flex flex-col items-center w-[300px] bg-gray-50 rounded-lg p-6">
+    <div className="flex flex-col items-center w-[250px] bg-gray-50 rounded-lg p-6">
       {/* Image */}
       <div className="w-[150px] h-[150px] bg-gray-200 rounded-full flex items-center justify-center mb-4 overflow-hidden">
         {imageUrl ? (
