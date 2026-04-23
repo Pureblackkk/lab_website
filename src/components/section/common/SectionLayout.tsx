@@ -1,5 +1,6 @@
 import React from 'react';
 import LabLogo from '@/components/common/LabLogo';
+import CenterIcon from '@/assets/center-icon.svg';
 
 interface SectionLayoutProps {
   title: string;
@@ -58,7 +59,24 @@ const SectionLayout: React.FC<SectionLayoutProps> = ({
         {/* Top: Section Title */}
         <div className="h-[120px] flex items-center px-[60px] border-gray-200 relative">
           <h1 className="text-3xl font-bold tracking-wider text-black relative z-10">{title}</h1>
-          <span className="absolute left-[60px] right-[60px] h-[18px] bg-gray-400 top-1/2 -translate-y-1/2 opacity-[0.3] mr-[-100px]" />
+          <span className="absolute left-[60px] right-[60px] h-[18px] bg-gray-400 top-1/2 -translate-y-1/2 opacity-[0.3] mr-[-1000px]" />
+          {/* Decorative rotated line and center logo using SVG */}
+          <svg
+            className="absolute"
+            overflow="visible"
+            style={{ right: '50px', top: '50%', transform: 'translateY(-50%)', height: '50px', width: '200px' }}
+            viewBox="0 0 200 40"
+            preserveAspectRatio="xMidYMid meet"
+          >
+            {/* Rotated line -60deg */}
+            <line x1="0" y1="20" x2="1000" y2="20" stroke="#9CA3AF" strokeWidth="18" strokeOpacity="0.15" transform="rotate(60, 170, 20)" />
+          </svg>
+          <img
+            src={CenterIcon}
+            alt="Lab Logo"
+            className="absolute z-20"
+            style={{ right: '50px', top: '50%', transform: 'translateY(-50%)', width: '60px', height: '60px' }}
+          />
         </div>
 
         {/* Bottom: Section Content */}
